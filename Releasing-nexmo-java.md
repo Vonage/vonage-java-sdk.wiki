@@ -1,0 +1,32 @@
+## For The First Time
+
+For security reasons, releases to Maven Central may only be made by Nexmo employees. If you are a Nexmo employee, and you want to make a release, please contact @Judy2k (Mark Smith) or another member of the Developer Relations team first!
+
+In order to release, you must first have the correct GPG keys. These should be unzipped into the directory `publishing` under `nexmo-java.
+
+Then create a file called `gradle.properties` and populate it with the following:
+
+```properties
+signing.keyId=67345417
+signing.password=PASSWORD_GOES_HERE
+signing.secretKeyRingFile=./publishing/secring.gpg
+
+maven.username=USERNAME_GOES_HERE
+maven.password=PASSWORD_GOES_HERE
+```
+
+## Release Checklist:
+
+* Increment version number according to SemVer (Bumpversion is not working correctly right now, but check `.bumpversion` for the list of locations where the version number must be updated!)
+* Ensure the `README.md` is up-to-date.
+* Update `HISTORY.md` with any changes, and set the version number.
+* Run `gradle clean test`
+* `git commit` and `git push` to **master**. Wait until all tests pass on Travis!
+* Tag the release with the new version number: `git tag 'vX.Y.Z'`
+* Push the release tag to GitHub: `git push --tags`
+
+## Make The Release
+
+* `gradle uploadArchives`
+* If the release is not a snapshot release:
+  * Go to [Sonatype dashboard](https://oss.sonatype.com/) and Promote + Release the dependency
