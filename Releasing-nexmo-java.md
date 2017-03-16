@@ -32,4 +32,4 @@ maven.password=PASSWORD_GOES_HERE
 
 * `gradle uploadArchives`
 * If the release is not a snapshot release:
-  * Go to [Sonatype dashboard](https://oss.sonatype.com/) and Promote + Release the dependency
+  * Go to [Sonatype dashboard](https://oss.sonatype.org/) and Promote + Release the dependency
