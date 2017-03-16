@@ -19,7 +19,7 @@ maven.password=PASSWORD_GOES_HERE
 
 * Increment version number according to SemVer (Bumpversion is not working correctly right now, but check `.bumpversion` for the list of locations where the version number must be updated!)
 * Ensure the `README.md` is up-to-date.
-* Update `HISTORY.md` with any changes, and set the version number.
+* Update `CHANGELOG.md` with any changes, and set the version number.
 * Run `gradle clean test`
 * `git commit` and `git push` to **master**. Wait until all tests pass on Travis!
 * Tag the release with the new version number: `git tag 'vX.Y.Z'`
