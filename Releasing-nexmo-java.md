@@ -17,11 +17,14 @@ maven.password=PASSWORD_GOES_HERE
 
 ## Release Checklist:
 
+* Create a `x.y.z-release` branch.
 * Increment version number according to SemVer (Bumpversion is not working correctly right now, but check `.bumpversion` for the list of locations where the version number must be updated!)
 * Ensure the `README.md` is up-to-date.
 * Update `CHANGELOG.md` with any changes, and set the version number.
 * Run `gradle clean test`
-* `git commit` and `git push` to **master**. Wait until all tests pass on Travis!
+* `git commit` and `git push`. Wait until all tests pass on Travis!
+* Merge the PR to **master**.
+* Pull the new master commit.
 * Tag the release with the new version number: `git tag 'vX.Y.Z'`
 * Push the release tag to GitHub: `git push --tags`
 
