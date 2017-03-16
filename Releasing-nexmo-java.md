@@ -33,3 +33,11 @@ maven.password=PASSWORD_GOES_HERE
 * `gradle uploadArchives`
 * If the release is not a snapshot release:
   * Go to [Sonatype dashboard](https://oss.sonatype.org/) and Promote + Release the dependency
+
+## Publish the Javadoc
+
+I use [these instructions](https://vaadin.com/blog/-/blogs/host-your-javadoc-s-online-in-github) but the last step doesn't work - it requires a force-push.
+
+## Write a Blog Post (maybe)
+
+... so that people know what you're up to!
