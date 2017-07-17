@@ -26,6 +26,7 @@ maven.password=PASSWORD_GOES_HERE
 * Run bumpversion [major|minor|patch]
 * Push the new master commit.
 * Push the release tag to GitHub: `git push --tags`
+* Edit the tag within [Releases](https://github.com/Nexmo/nexmo-java/releases) and publish the release so it's marked as `latest` on the releases page
 
 ## Make The Release
 
