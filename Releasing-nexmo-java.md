@@ -27,7 +27,6 @@ On Release Branch:
 * Run `gradle clean test`
 * `git commit` updates to `README.md` and `CHANGELOG.md`
 * Run `bumpversion [major|minor|patch]`
-* `git push -u origin x.y.z-release` (optional)
 
 ### Merge to `master`
 ```
