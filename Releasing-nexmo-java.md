@@ -17,16 +17,42 @@ maven.password=PASSWORD_GOES_HERE
 
 ## Release Checklist:
 
-* Create a `x.y.z-release` branch.
+### Create a `x.y.z-release` branch off of `develop`.
+```
+git checkout -b x.y.z-release develop
+```
+On Release Branch:
 * Ensure the `README.md` is up-to-date.
 * Update `CHANGELOG.md` with any changes, and set the version number.
 * Run `gradle clean test`
-* `git commit` and `git push`. Wait until all tests pass on Travis!
-* Merge the PR to **master**.
-* Run bumpversion [major|minor|patch]
-* Push the new master commit.
-* Push the release tag to GitHub: `git push --tags`
+* `git commit` updates to `README.md` and `CHANGELOG.md`
+* Run `bumpversion [major|minor|patch]`
+* `git push -u origin x.y.z-release` (optional)
+
+### Merge to `master`
+```
+git checkout master
+git merge --no-ff x.y.z-release
+git push
+```
+### Tag the Release
+Bumpversion will automatically tag the release but it doesn't necessarily pick the correct commit.
+```
+git tag -f vx.y.z
+git push --tags
+```
+
+### Merge Into `develop`
+```
+git checkout develop
+git merge --no-ff x.y.z-release
+git push
+```
+
+## Prepare the Release on GitHub
 * Edit the tag within [Releases](https://github.com/Nexmo/nexmo-java/releases) and publish the release so it's marked as `latest` on the releases page
+* Run `gradle zip`
+* Attach the `client-x.y.z.zip` and `client-x.y.z-javadoc.jar`
 
 ## Make The Release
 
