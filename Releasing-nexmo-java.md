@@ -1,6 +1,6 @@
 ## For The First Time
 
-For security reasons, releases to Maven Central may only be made by Nexmo employees. If you are a Nexmo employee, and you want to make a release, please contact [@Judy2k](@judy2k) (Mark Smith) or another member of the Developer Relations team first!
+For security reasons, releases to Maven Central may only be made by Nexmo employees. If you are a Nexmo employee, and you want to make a release, please contact [@slorello89](@slorello89) (Steve Lorello) or another member of the Developer Relations team first!
 
 In order to release, you must first have the correct GPG keys. These should be unzipped into the directory `publishing` under `nexmo-java.
 
@@ -41,21 +41,15 @@ git tag -f vx.y.z
 git push --tags
 ```
 
-### Merge Into `develop`
-```
-git checkout develop
-git merge --no-ff x.y.z-release
-git push
-```
-
 ## Prepare the Release on GitHub
 * Edit the tag within [Releases](https://github.com/Nexmo/nexmo-java/releases) and publish the release so it's marked as `latest` on the releases page
+* Run `gradle build`
 * Run `gradle zip`
 * Attach the `client-x.y.z.zip` and `client-x.y.z-javadoc.jar`
 
 ## Make The Release
 
-* `gradle uploadArchives`
+* `gradle uploadArchives` - this may take some time
 * If the release is not a snapshot release:
   * Go to [Sonatype dashboard](https://oss.sonatype.org/) and Promote + Release the dependency
 
