@@ -1,6 +1,6 @@
 ## For The First Time
 
-For security reasons, releases to Maven Central may only be made by Nexmo employees. If you are a Nexmo employee, and you want to make a release, please contact [@slorello89](@slorello89) (Steve Lorello) or another member of the Developer Relations team first!
+For security reasons, releases to Maven Central may only be made by Nexmo employees. If you are a Nexmo employee, and you want to make a release, please contact [@yallen011](@yallen011) (Yvonne Allen) or another member of the Developer Relations team first!
 
 In order to release, you must first have the correct GPG keys. These should be unzipped into the directory `publishing` under `nexmo-java.
 
